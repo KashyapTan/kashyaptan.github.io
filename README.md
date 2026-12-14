@@ -1,37 +1,33 @@
 # Kashyap Tanuku | Portfolio
 
-A static personal portfolio for GitHub Pages with spatial navigation, interactive Three.js selectors, perspective content decks, and a contact form.
+A static GitHub Pages portfolio with a real-time deep-space backdrop. Serve the repository over HTTP for ES modules. No build or package install is required.
 
-## Local preview
+```sh
+python3 -m http.server 8026 --bind 127.0.0.1
+```
 
-Run `python3 -m http.server 8080 --bind 127.0.0.1` from this directory, then open `http://127.0.0.1:8080`. No install or build step is required. Serve over HTTP so JavaScript modules load correctly.
+Open [the preview](http://127.0.0.1:8026/). The existing CNAME, résumé, links, and independent Xpdite subsite are retained. The 404 page still redirects case variants of Xpdite paths.
 
-## Structure
+## Interaction
 
-- `index.html`: all portfolio content, links, and semantic markup. Content stays readable without JavaScript.
-- `style.css`: responsive dark, electric-blue, and violet theme.
-- `spatial.css`: 3D chapter maps, content decks, and persistent chapter navigation.
-- `script.js`: motion controls, scroll reveals, card interactions, and the existing EmailJS contact integration.
-- `journey.js`: progressively enhances existing HTML into experience, project, and toolkit decks, with distinct SVG illustrations for each past role. Their working details include service signals, synchronized layers, document scanning and typing, and live dashboard bars. Scene buttons, arrow controls, keyboard navigation, and horizontal swipes select the same content.
-- `orbital.js`: one WebGL renderer draws four interactive scene regions. Raycasting maps clicks on 3D objects to real HTML controls. Project selections rotate the constellation and move the matching content card into view. Navigation uses a fine orbital dial, small open-frame 3D markers, and borderless Montserrat annotations. The labels stay upright and crisp while their markers orbit. An illuminated arc and a short underline identify the active stop. Every scene rotates its selected object to a fixed focal position. Each section has a five-layer kinetic centerpiece combining a distinct polyhedral cage, polygon rotors, a smaller faceted frame, and a crystal core. The dial is inset from the navigation markers, leaving a visible gap around the shapes. Nested parts occupy disjoint radial envelopes, and selector paths remain outside the sculpture and orbit rings to prevent intersections during rotation.
-- `responsive.css`: desktop chapters fill the viewport below the sticky header. A shared `--screen-unit` grows type, cards, controls, and scenes using both viewport width and height, with compact rules for short windows. Mobile keeps the stacked layout.
-- `vendor/`: pinned Three.js 0.170.0 and Lenis 1.3.26, with their MIT licenses. No external CDN is needed for graphics or smooth scrolling.
-- `icons/resume.pdf`: supplied V9 résumé. The current Intuit role is reflected on the website; the PDF itself is unchanged from the supplied file.
+- Scroll to fly around the black hole and visit every stop. Click the rocket to advance one stop. The top navigation highlights the current section in white. The bottom left holds GitHub, LinkedIn, and the résumé. Use the bottom right button to pause or resume motion.
+- Choose a luminous point or label to explore the magnetar’s jobs, the six projects in the [Butterfly Nebula (NGC 6302)](https://science.nasa.gov/image-detail/383775main_ngc-6302_226/), or the bio and toolkit in the supernova. The details view includes an interactive 3D model. Use the arrows for adjacent entries. On Contact, the rocket disappears into the galaxy. Select the galaxy or Get in touch to open the form.
+- Hover over a technology icon, focus it with the keyboard, or tap it to see its name. Tap again to clear the selection.
+- Drag a scene or use the arrow keys when focused to rotate. Home resets orientation. Click or press Enter to expand the viewer. Use the wheel or zoom buttons for magnification and Escape to exit.
+- Motion respects the system preference and can be paused for the session. The site has no audio.
 
-The motion button pauses ambient movement and animated transitions while keeping navigation functional. The site respects reduced-motion preferences, suspends rendering when scene regions are offscreen or the tab is hidden, and caps rendering resolution. Each scene has keyboard-accessible HTML links or buttons. These become a selector grid if WebGL is unavailable or its context is lost. Typography uses Montserrat from Google Fonts with a local sans-serif fallback. Lenis eases mouse-wheel and anchor scrolling, respects the fixed-header offset, and leaves touch scrolling native. Pausing motion destroys the smooth-scroll instance so ordinary scrolling remains available.
+## Implementation
 
-Use the fixed header chapter bar to move between sections. In a content deck, use its arrow buttons, left/right arrow keys, Home/End, or a horizontal swipe. Vertical touch gestures continue scrolling the page. Inactive cards are inert and hidden from assistive technology; the selected card and counter are kept in sync.
-
-To resize the open-frame 3D navigation markers, edit `NAV_SHAPE_SCALE` near the top of `orbital.js`. It is currently `0.75`; `1` is full size and `0.5` is half size. Labels retain their readable CSS font size. Reload the page after saving, using a hard refresh if the browser retains the previous version.
+- `index.html` contains the portfolio content, accessible controls, and contact form. All projects remain readable without scripting.
+- `style.css` handles responsive layouts. Manrope and IBM Plex Mono are served locally with their licenses in `fonts/`.
+- `script.js` synchronizes chapter positions, the camera, optional Lenis scrolling, motion preferences, and EmailJS.
+- `journey.js` manages object interaction, the project viewer, detail dialogs, and the accessible labels for `icons/technology.svg`. When adding a technology to a list, add its symbol to the sprite using the lowercase, hyphenated name or set an alias in `journey.js`.
+- `flight.js` projects the same moving landmarks for the star positions, HTML labels, and rocket trajectory. `passages.js` renders the wormhole, magnetic pulse, burst, and galaxy crossing.
+- `orbital.js` runs one WebGL 2 context. It caches distant stars and nebular dust in a framebuffer on resize. Nearby stars use a single draw call. The rocket follows a reversible path based on measured section positions.
+- `studio.js` defines lighting and common Three.js modeling primitives. `vehicle.js` revolves the center path of the Xpdite logo into a 3D hull and adds a moving layer of dust. `systems.js` and `spectra.js` assemble the scenes and their moving landmarks from luminous particles. `projects.js` contains the six animated project models.
+- `shaders.js` draws the accretion disk, magnetic field, supernova debris, and spiral galaxy. These are artistic simulations. The disk uses Keplerian angular speed and approximate light bending. NASA’s [accretion disk visualization](https://science.nasa.gov/svs/black-hole-accretion-disk-visualization/), [magnetar illustration](https://science.nasa.gov/asset/hubble/illustration-of-magnetar/), and [Cassiopeia A model](https://science.nasa.gov/3d-resources/cassiopeia-a-supernova-b-2023/) informed the designs.
+- The flight scenes share one GPU particle buffer. Shader compilation starts in idle time after the first render. Each passage reduces particle counts as the outgoing object recedes, then restores full detail on approach. Rendering is resolution-capped and scales down under sustained load. Ambient drawing stops when paused or hidden. The WebP stills in `images/` provide fallbacks for unsupported graphics, context loss, and script-free viewing.
 
 ## Contact
 
-The form preserves the existing EmailJS service and template. The public browser key is intentionally client-visible. Delivery depends on that service remaining active and allowing the deployed domain. Failure preserves the visitor's draft and provides a direct email alternative. No real test emails are sent during validation.
-
-## Hosting
-
-Keep the existing GitHub Pages workflow and `CNAME`. Publishing uses the repository's normal deployment process; local edits do not publish the site.
-
-## Xpdite
-
-`Xpdite/` is an independent subsite with its own assets and install scripts. It is outside the portfolio redesign and must remain unchanged. The main portfolio links to the separate Xpdite GitHub project.
+The existing EmailJS service, public browser key, and template are unchanged. Delivery depends on the service and its allowed domains. Failure preserves the message and visitors can also use the direct email link. Intercept the EmailJS endpoint in automated tests to avoid sending real email.

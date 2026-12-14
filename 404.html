@@ -1,46 +1,90 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex">
-    <title>Redirecting...</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Page not found | Kashyap Tanuku</title>
+    <link rel="icon" href="/icons/monogram.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <style>
+      body {
+        display: grid;
+        place-items: center;
+        min-height: 100svh;
+        background: #060609 url(/images/space-5.webp) center/cover;
+      }
+      main {
+        width: min(86%, 620px);
+        padding: 40px 0;
+      }
+      h1 {
+        font-size: clamp(28px, 4.1vw, 58px);
+        margin-bottom: 0.4em;
+      }
+      .primary {
+        width: fit-content;
+        margin-top: 28px;
+        padding-block: 14px;
+      }
+      .social-links {
+        margin-top: 28px;
+        flex-wrap: wrap;
+      }
+    </style>
     <script>
-        (function () {
-            const path = window.location.pathname || "/";
-            const segments = path.split("/").filter(Boolean);
+      (function () {
+        const path = window.location.pathname || "/";
+        const segments = path.split("/").filter(Boolean);
 
-            if (!segments.length) {
-                return;
-            }
+        if (!segments.length) {
+          return;
+        }
 
-            if (segments[0].toLowerCase() !== "xpdite") {
-                return;
-            }
+        if (segments[0].toLowerCase() !== "xpdite") {
+          return;
+        }
 
-            const section = (segments[1] || "").toLowerCase();
-            let destination = "/Xpdite";
+        const section = (segments[1] || "").toLowerCase();
+        let destination = "/Xpdite";
 
-            if (section === "privacy") {
-                destination = "/Xpdite/privacy";
-            } else if (section === "tos") {
-                destination = "/Xpdite/tos";
-            }
+        if (section === "privacy") {
+          destination = "/Xpdite/privacy";
+        } else if (section === "tos") {
+          destination = "/Xpdite/tos";
+        }
 
-            const suffix = (window.location.search || "") + (window.location.hash || "");
-            window.location.replace(destination + suffix);
-        })();
+        const suffix =
+          (window.location.search || "") + (window.location.hash || "");
+        window.location.replace(destination + suffix);
+      })();
     </script>
-</head>
-<body style="font-family: Montserrat, sans-serif; background: #000; color: #fff; margin: 0; display: grid; place-items: center; min-height: 100vh;">
-    <main style="padding: 24px; text-align: center; max-width: 560px;">
-        <h1 style="margin: 0 0 12px; color: #0255FF;">Page not found</h1>
-        <p style="margin: 0 0 18px; line-height: 1.6; color: #d8def0;">If you were trying to open an Xpdite page, the URL is case-sensitive on this host. Use one of the links below.</p>
-        <p style="margin: 0; line-height: 1.8;">
-            <a href="/Xpdite" style="color: #0255FF; text-decoration: none;">/Xpdite</a><br>
-            <a href="/Xpdite/privacy" style="color: #0255FF; text-decoration: none;">/Xpdite/privacy</a><br>
-            <a href="/Xpdite/tos" style="color: #0255FF; text-decoration: none;">/Xpdite/tos</a>
-        </p>
+  </head>
+  <body>
+    <main>
+      <p class="kicker">Error 404</p>
+      <h1>Lost in space<span>.</span></h1>
+      <p>
+        This page doesn’t exist. Head back to the portfolio or jump to Xpdite
+        below.
+      </p>
+      <a class="primary button" href="/">Back to home ↑</a>
+      <nav
+        class="social-links"
+        style="
+          display: flex;
+          position: static;
+          transform: none;
+          background: none;
+          padding: 0;
+          gap: 16px;
+        "
+        aria-label="Xpdite"
+      >
+        <a href="/Xpdite">Xpdite</a>
+        <a href="/Xpdite/privacy">Privacy</a>
+        <a href="/Xpdite/tos">Terms</a>
+      </nav>
     </main>
-</body>
+  </body>
 </html>

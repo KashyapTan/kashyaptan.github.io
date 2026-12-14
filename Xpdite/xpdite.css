@@ -1,11 +1,17 @@
 /* Shared styles for the Xpdite compliance pages */
 
 :root {
+    --blue: #0255ff;
+    color-scheme: dark;
     --xpdite-surface: #141414;
     --xpdite-surface-soft: #0e1212;
     --xpdite-border: #252525;
     --xpdite-text: #ffffff;
     --xpdite-text-dim: #b3bdd3;
+}
+
+:where(.xpdite-body) :where(h1, h2, h3, h4, p) {
+    margin: 0;
 }
 
 body.xpdite-body {
@@ -358,6 +364,7 @@ body.xpdite-body {
     }
 
     .xpdite-nav {
+        gap: 0.75rem;
         width: 100%;
         justify-content: flex-start;
     }
@@ -369,5 +376,19 @@ body.xpdite-body {
     .xpdite-card,
     .xpdite-legal-card {
         padding: 1.2rem;
+    }
+}
+
+@media (max-width: 420px) {
+    .xpdite-nav,
+    .xpdite-footer-links {
+        gap: 0.5rem;
+        font-size: clamp(0.75rem, 3.6vw, 0.87rem);
+    }
+}
+
+@media (max-height: 480px) {
+    .xpdite-topbar {
+        position: static;
     }
 }
