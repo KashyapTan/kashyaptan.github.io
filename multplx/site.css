@@ -1,0 +1,216 @@
+/* Montserrat 9.000, Latin subset. See OFL.txt. Native artwork from Multplx
+   5dfd8fff, distributed under multplx-license.txt. */
+@font-face {
+  font-family: Montserrat;
+  src: url(montserrat.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --line: #ffffff21;
+  --muted: #aaa;
+  --wrap: min(86vw, 1320px);
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  scroll-padding-top: 40px;
+  background: #050505;
+  color: #f6f6f6;
+  font: 460 16px/1.6 Montserrat, sans-serif;
+  letter-spacing: -.025em;
+}
+* { box-sizing: border-box }
+[hidden], .symbols, .menu { display: none !important }
+body, h1, h2, h3, p, ul, button { margin: 0; padding: 0 }
+a, button, summary { color: inherit; text-decoration: none; cursor: pointer; transition: color .2s, background .2s, border-color .2s }
+button { font: inherit; letter-spacing: inherit; border: 0; background: none }
+button, a { -webkit-tap-highlight-color: transparent }
+:focus-visible { outline: 2px solid white; outline-offset: 4px }
+.skip { position: absolute; top: -100px; z-index: 10; padding: .75rem; background: black }
+.skip:focus { top: 0 }
+svg { width: 1.15em; height: 1.15em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; vertical-align: -.18em }
+.wrap { width: var(--wrap); margin-inline: auto }
+header, nav, .brand, .git, footer, .actions, .btn, .providers, li, .toolbar, .tabs, .tabs button, .task-list button, .text, .choices, .command, .intro {
+  display: flex; align-items: center;
+}
+header { height: 96px; position: relative; z-index: 2; justify-content: space-between }
+.brand { letter-spacing: -.055em; font-size: 23px; font-weight: 620; gap: 9px; color: white }
+.brand img { width: 1.54em }
+nav, footer, .git { font-size: 14px; font-weight: 520; color: #c2c2c2 }
+nav { gap: clamp(26px, 3vw, 48px); position: absolute; left: 50%; transform: translateX(-50%) }
+nav a:hover, footer a:hover, .caption button:hover { color: white }
+a svg:not(.apple, .down) { width: 1em; margin-left: .12em }
+.git { border-radius: 100px; padding: 8px 17px; color: white; background: #ffffff09; border: 1px solid #ffffff38; gap: 5px }
+.git:hover, .btn:hover, .motion:hover { background: #ffffff1c; border-color: #ffffff65 }
+
+/* The horizon stays centered on the same point in the image and the particle canvas. */
+.hero { isolation: isolate; position: relative; display: grid; align-items: center; min-height: clamp(690px, 59vw, 940px); margin-top: -96px; padding-top: 85px; overflow: hidden }
+.scene, .hole, #dust, .scene::before { position: absolute; inset: 0; pointer-events: none }
+.scene { z-index: -1; background: linear-gradient(to bottom, #020202 85%, #050505) }
+.scene::before, .demo::before, #install::before { content: ""; background: url(stars.webp) center / 880px auto; opacity: .65 }
+.scene::before { mask-image: linear-gradient(black 70%, transparent), linear-gradient(90deg, #0005, black 65%); mask-composite: intersect }
+.hole { inset: 52% auto auto 74%; width: min(95vw, 1540px); transform: translate(-50%, -50%); mask-image: linear-gradient(90deg, transparent 12%, black 31%); mix-blend-mode: screen }
+.hole img, #dust { width: 100%; height: auto; display: block }
+#dust { height: 100% }
+.lead { padding-block: 54px }
+h1, h2, h3 { text-wrap: balance; font-weight: 550 }
+h1 { font-size: clamp(50px, 5.6vw, 86px); line-height: 1.08; letter-spacing: -.055em; background: linear-gradient(167deg, white 23%, #aaa 86%); color: transparent; background-clip: text; width: fit-content }
+.lead p { margin-block: 26px 34px; color: #b6b6b6; width: min(36vw, 475px); font-size: clamp(17px, 1.45vw, 22px); line-height: 1.53; letter-spacing: -.03em; text-wrap: balance }
+.actions, .choices { gap: 12px }
+.btn { padding: 0 23px; min-height: 52px; border-radius: 100px; border: 1px solid #ffffff36; background: #ffffff09; gap: 10px; font-size: 15px; font-weight: 550; justify-content: center; white-space: nowrap }
+.apple { width: 20px; height: 20px; fill: currentColor; stroke: none }
+.primary { background: #f9f9f9; color: #070707; font-weight: 620 }
+.primary:hover { background: #dbdbdb }
+.down { transform: rotate(90deg) }
+.providers { list-style: none; gap: clamp(19px, 2vw, 30px); margin-top: 42px; font-size: 15px; font-weight: 550; color: #a9a9a9 }
+.providers li { gap: 8px }
+.providers img { width: 22px; height: 22px; object-fit: contain; filter: grayscale(1) brightness(1.5); opacity: .72 }
+.providers li:first-child img { transform: scale(1.65) }
+.motion, .menu, .dismiss, .command button { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 50% }
+.motion { position: absolute; right: max(4vw, (100vw - 1380px)/2); bottom: 7%; border: 1px solid var(--line); color: #ccc; width: 38px; height: 38px }
+.motion svg { stroke-width: 2.6 }
+
+/* Guided example */
+#workspace { padding-block: clamp(60px, 7vw, 120px) clamp(80px, 10vw, 155px); scroll-margin-top: -55px }
+.intro { justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 46px }
+.kicker { font-size: 13px; font-weight: 580; color: #aaa; letter-spacing: .015em; margin-bottom: 18px; display: flex; align-items: center; gap: 10px }
+.kicker::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: white; box-shadow: 0 0 9px white }
+h2 { font-size: clamp(35px, 4.2vw, 65px); line-height: 1.09; letter-spacing: -.05em }
+.intro > p { color: var(--muted); max-width: min(42%, 476px); font-size: clamp(15px, 1.18vw, 18px) }
+.demo { isolation: isolate; position: relative; overflow: hidden; border-radius: 23px; border: 1px solid #ffffff30; background: radial-gradient(ellipse, #191919, #0a0a0a 75%); box-shadow: 0 0 85px #fff1, inset 0 1px #fff1; font-family: -apple-system, BlinkMacSystemFont, Montserrat, sans-serif; padding: 22px 28px }
+.demo::before { position: absolute; inset: 0; z-index: -1; opacity: .38 }
+.toolbar { display: grid; grid-template-columns: 1fr auto 1fr }
+.toolbar .brand { font-size: 17px; gap: 7px }
+.toolbar small { justify-self: end }
+.tabs { padding: 4px; background: #191919; border: 1px solid var(--line); border-radius: 14px }
+.tabs button { font-size: 14px; border-radius: 10px; gap: 7px; padding: 8px 16px; color: #ccc; justify-content: center }
+.tabs button:hover, .task-list button:hover, .dismiss:hover, .command button:hover { background: #ffffff0b; color: white }
+.tabs button[aria-pressed="true"] { background: #393939; color: white; box-shadow: 0 1px 4px #0002 }
+.panels { position: relative; min-height: clamp(482px, 39vw, 580px); display: grid }
+.view { display: grid; place-items: center; padding: 30px 0 }
+#team { grid-template-rows: 1fr auto; padding: 32px 0 10px; gap: 30px }
+.map { position: relative; width: min(85%, 740px); height: 100% }
+.branches { position: absolute; inset: 0; width: 100%; height: 100% }
+.branches path { stroke: #999; stroke-width: 1; opacity: .52; vector-effect: non-scaling-stroke }
+.map button { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%); min-width: 46px; height: 45px; padding-top: 42px; color: #bbb; font-size: 13px; font-weight: 480 }
+.map img { position: absolute; left: 50%; top: 50%; width: 35px; transform: translate(-50%, -50%); transition: width .35s, filter .35s }
+.map button:nth-of-type(-n+5) img { width: 46px }
+.map button:first-of-type { padding-top: 67px; height: 68px; color: white }
+.map button:first-of-type img { width: 142px; transform: translate(-50%, -50%) rotate(-17deg) }
+.map button:hover, .map button:focus-visible { color: white }
+.map button:is(:hover, :focus-visible) img { filter: brightness(1.65) drop-shadow(0 0 10px #fffa) }
+.hint, .caption { color: #a5a5a5; font-size: 14px; text-align: center }
+.caption { margin-top: 22px; font-size: 13px }
+.caption button { color: #ccc }
+article, dialog { width: min(100%, 535px); border: 1px solid var(--line); border-radius: 20px; background: #171717; padding: 30px; box-shadow: 0 14px 40px #0008 }
+small { color: #aaa; font-size: 14px; font-weight: 490 }
+h3 { font-size: 24px; line-height: 1.28; letter-spacing: -.045em }
+small + h3 { margin-top: 14px }
+article p, dialog p { color: #bfbfbf; font-size: 16px; margin-top: 12px }
+.task-list, .choices, .text, pre { margin-top: 24px }
+.task-list button { gap: 12px; width: 100%; padding: 13px 0; border-top: 1px solid var(--line); text-align: left }
+.task-list small { margin-left: auto; white-space: nowrap }
+.task-list svg { width: 14px }
+.choices .btn { padding-inline: 18px; min-height: 46px }
+.text { font-weight: 570; gap: 7px; width: fit-content }
+.text:hover, #install p a:hover { text-decoration: underline; text-underline-offset: 4px }
+pre { overflow-x: auto; background: #0d0d0d; font-size: 15px; padding: 14px; border-radius: 10px }
+.removed { opacity: .65; text-decoration: line-through }
+#change { background: #fff2 }
+dialog { max-width: calc(100% - 36px); color: #fff }
+dialog::backdrop { background: #000b }
+.dismiss { position: absolute; top: 12px; right: 12px }
+
+/* Capability details and setup */
+.split { display: grid; grid-template-columns: 45% 50%; justify-content: space-between; padding-block: clamp(80px, 9vw, 140px) }
+#features { border-top: 1px solid var(--line); scroll-margin-top: -60px }
+details { border-bottom: 1px solid var(--line) }
+summary { display: flex; align-items: center; justify-content: space-between; font-size: clamp(17px, 1.43vw, 22px); list-style: none; color: #d2d2d2; font-weight: 530; letter-spacing: -.035em; padding-block: 24px; gap: 16px }
+summary::-webkit-details-marker { display: none }
+summary:hover, details[open] summary { color: white }
+summary::after { content: "+"; font-size: 27px; font-weight: 360; line-height: 1 }
+details[open] summary::after { content: "−" }
+details p { margin: -8px 8% 25px 0; color: var(--muted) }
+#install { position: relative; isolation: isolate; border-block: 1px solid var(--line); background: radial-gradient(ellipse at 10% 130%, #222, transparent 64%) }
+#install::before { position: absolute; inset: 0; z-index: -1; mask-image: linear-gradient(90deg, black, transparent 60%) }
+#install p:not(.kicker) { color: #bbb; margin-top: 16px; font-size: 15px }
+#install p a { color: white }
+.steps h3 { font-size: 19px }
+.steps h3:not(:first-child) { margin-top: 30px }
+.command { background: #111; border-radius: 12px; border: 1px solid #ffffff28; padding: 8px 8px 8px 18px; margin-top: 14px; gap: 10px; justify-content: space-between }
+code { font: 14px/1.65 'SFMono-Regular', Menlo, monospace; letter-spacing: 0; overflow-wrap: anywhere }
+#install #feedback:not(:empty) { position: fixed; bottom: 18px; right: 18px; border: 1px solid #444; border-radius: 12px; background: #181818; color: white; padding: 10px 16px; max-width: 90vw }
+footer { gap: 30px; padding-block: 48px }
+footer .brand { margin-right: auto; font-size: 18px }
+
+@media (min-width: 1620px) {
+  .hole { left: calc(50% + 390px) }
+}
+@media (max-width: 990px) {
+  .hero { min-height: 650px }
+  .hole { width: 92vw; left: 79%; top: 47% }
+  .lead p { width: 44vw }
+  .btn { min-height: 48px; padding-inline: 17px; font-size: 14px }
+  .toolbar { display: flex; justify-content: center }
+  .toolbar > :not(.tabs) { display: none }
+  .split { grid-template-columns: 39% 55% }
+  .map { width: 95% }
+}
+@media (max-width: 760px) {
+  :root { --wrap: 88vw }
+  header { height: 72px; gap: 12px }
+  .brand { font-size: 20px; gap: 6px }
+  .menu { display: grid !important; margin-right: -10px; font-size: 20px }
+  .git { margin-left: auto; font-size: 13px; padding: 6px 14px }
+  nav { display: none; top: 68px; background: #111; border: 1px solid var(--line); border-radius: 16px; width: 100%; padding: 8px }
+  header.open nav { display: block }
+  nav a { display: block; padding: 12px 18px }
+  .hero { margin-top: -72px; padding: min(78vw, 420px) 0 36px; min-height: 0 }
+  .hole { width: min(171vw, 920px); left: 50%; top: min(48vw, 258px); mask-image: linear-gradient(0deg, transparent 16%, black 36%, black 71%, transparent 93%) }
+  .lead { text-align: center; padding: 0 }
+  h1 { margin: auto; font-size: clamp(32px, 10.55vw, 64px) }
+  .lead p { width: min(100%, 400px); margin: 20px auto 25px; font-size: 16px }
+  .actions, .providers { justify-content: center }
+  .actions { gap: 9px }
+  .providers { font-size: 13px; margin-top: 32px; gap: 19px }
+  .providers img { width: 18px; height: 18px }
+  .motion { top: min(64vw, 334px); right: 6vw }
+  .btn { gap: 7px; padding-inline: clamp(10px, 4vw, 22px) }
+  .intro, .split { display: block }
+  .intro { margin-bottom: 26px }
+  .intro > p { max-width: none; margin-top: 18px }
+  .split { padding-block: 65px }
+  .details, .steps { margin-top: 28px }
+  .demo { padding: 12px }
+  .tabs { width: 100% }
+  .tabs button { font-size: 12px; padding: 7px 2px; flex-direction: column; gap: 4px; flex: 1 }
+  .tabs svg { font-size: 16px }
+  .map button { font-size: 11px }
+  .map button:first-of-type img { width: 105px }
+  .map button:nth-of-type(-n+5):not(:first-of-type) img { width: 40px }
+  .map button:first-of-type { height: 52px; padding-top: 50px }
+  .view { padding: 15px 0; min-width: 0 }
+  article, dialog { padding: 20px; min-width: 0 }
+  article h3, dialog h3 { font-size: 21px }
+  .task-list button { font-size: 14px; gap: 8px }
+  .task-list small { font-size: 12px }
+  .choices { flex-direction: column; align-items: stretch }
+  .caption { font-size: 12px }
+  .command code, pre code { font-size: 12px }
+  footer { gap: 14px; font-size: 12px; flex-wrap: wrap }
+  footer .brand { width: 100%; margin-bottom: 10px }
+}
+@media (max-width: 380px) {
+  .btn { font-size: 13px; padding-inline: 9px }
+  .providers { gap: 12px; font-size: 12px }
+  .providers li { gap: 5px }
+  .task-list svg { display: none }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto }
+  * { transition: none !important }
+}
+.preview { padding-block: 10px }
+#screenshot { padding: 0; width: min(94vw, 1400px); background: #080808 }
+#screenshot .dismiss { background: #222; z-index: 1 }
+#screenshot img { display: block; width: 100%; height: auto; max-height: 88vh; object-fit: contain }
+.choices [aria-pressed="true"] { background: #eee; color: #111 }
