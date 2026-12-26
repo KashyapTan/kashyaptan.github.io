@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Multplx — One workspace for your coding agents</title>
+  <meta name="description" content="Coordinate Codex, Claude Code and Cursor from one conversation on your Mac. Explore the interactive Multplx workspace and install with Homebrew.">
+  <meta name="theme-color" content="#050505">
+  <link rel="canonical" href="https://kashyaptan.com/multplx/">
+  <meta property="og:title" content="Multplx — Your agents. One workspace.">
+  <meta property="og:description" content="Run coding agents in parallel and review their work in a native Mac app.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kashyaptan.com/multplx/">
+  <meta property="og:image" content="https://kashyaptan.com/multplx/social.jpg">
+  <meta property="og:image:alt" content="Multplx with a luminous ring of dust orbiting a black hole">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="horizon.webp">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="site.js"></script>
+</head>
+<body id="top">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 6 6L21 6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 16Q2 16 2 13V5Q2 2 5 2h8q3 0 3 2"/></symbol>
+    <symbol id="graph" viewBox="0 0 24 24"><circle cx="12" cy="6" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="m11 9-5 6m7-6 5 6"/></symbol>
+    <symbol id="tasks" viewBox="0 0 24 24"><path d="m2 6 2 2 4-5m-6 14 2 2 4-5M12 6h10M12 17h10"/></symbol>
+    <symbol id="inbox" viewBox="0 0 24 24"><path d="M2 14 6 4h12l4 10v5q0 1-1 1H3q-1 0-1-1zM2 14h6q4 6 8 0h6"/></symbol>
+    <symbol id="file" viewBox="0 0 24 24"><path d="M4 2h10l6 6v14H4ZM14 2v6h6M8 12h8m-8 5h6"/></symbol>
+  </svg>
+  <a class="skip" href="#workspace">Skip to workspace</a>
+  <header class="wrap">
+    <a class="brand" href="#top"><img src="mark.svg" alt="">Multplx</a>
+    <nav aria-label="Main" id="links">
+      <a href="#workspace">Workspace</a>
+      <a href="#features">Features</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/KashyapTan/Multplx/blob/main/docs/mac-getting-started.md">Docs <svg><use href="#external"/></svg></a>
+    </nav>
+    <a class="git" href="https://github.com/KashyapTan/Multplx">GitHub <svg><use href="#external"/></svg></a>
+    <button class="menu" aria-expanded="false" aria-label="Menu" aria-controls="links"><svg viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg></button>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="headline">
+      <div class="scene" aria-hidden="true">
+        <div class="hole"><img src="horizon.webp" alt="" width="3000" height="2000" fetchpriority="high"><canvas id="dust"></canvas></div>
+      </div>
+      <div class="wrap lead">
+        <h1 id="headline">Your agents.<br>One workspace.</h1>
+        <p>Describe a change once. Multplx coordinates coding agents in parallel on your Mac.</p>
+        <div class="actions">
+          <a class="btn primary" href="#install">
+            <svg viewBox="0 0 24 24" class="apple" aria-hidden="true"><path d="M16.8 1c.2 2.5-2.1 5.3-4.6 5 .1-2.6 2-4.6 4.6-5ZM20.45 8.6c-3.35 1.9-3.6 7 .68 8.6-.56 1.9-2.7 5.8-4.76 5.8-1.3 0-2-.85-3.76-.85-1.6 0-2.51.85-3.86.85C6.1 23 3 17.05 3 12.73 3 8.8 5.62 6.4 8.6 6.4c1.61 0 2.9 1 4 1s2.65-1 4.46-1c1.28 0 2.6.65 3.39 2.2Z"/></svg>
+            Install for Mac
+          </a>
+          <a class="btn" href="#workspace">Try the demo <svg class="down"><use href="#arrow"/></svg></a>
+        </div>
+        <ul class="providers" aria-label="Supported providers">
+          <li><img src="openai-dark.svg" alt="">Codex</li>
+          <li><img src="claude-code.svg" alt="">Claude Code</li>
+          <li><img src="cursor-dark.svg" alt="">Cursor</li>
+        </ul>
+      </div>
+      <button class="motion" aria-label="Pause motion" hidden><svg viewBox="0 0 24 24"><path d="M9 6v12m6-12v12"/></svg></button>
+    </section>
+
+    <section id="workspace" class="wrap" aria-labelledby="tour-title">
+      <div class="intro">
+        <div><p class="kicker">Interactive demo</p><h2 id="tour-title">Meet your team.</h2></div>
+        <p>Try a launch review for Daylight, a calendar app. Your orchestrator divides the work and brings each agent’s findings back to you.</p>
+      </div>
+      <div class="demo">
+        <div class="toolbar">
+          <span class="brand"><img src="mark.svg" alt="">Multplx</span>
+          <div class="tabs" role="group" aria-label="Demo views">
+            <button data-view="team" aria-pressed="true"><svg><use href="#graph"/></svg>Home</button>
+            <button data-view="work" aria-pressed="false"><svg><use href="#tasks"/></svg>Tasks</button>
+            <button data-view="messages" aria-pressed="false"><svg><use href="#inbox"/></svg>Inbox</button>
+            <button data-view="files" aria-pressed="false"><svg><use href="#file"/></svg>Changes</button>
+          </div>
+          <small>Daylight</small>
+        </div>
+        <div class="panels">
+          <div id="team" class="view">
+            <div class="map">
+              <svg class="branches" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M50 50 25 29 7 51M25 29 37 8M50 50 78 30 93 47M78 30 69 8M50 50 67 80 88 85M50 50 31 79"/>
+              </svg>
+              <button data-agent="lead" style="--x:50%;--y:50%"><img src="core.png" alt="">Orchestrator</button>
+              <button data-agent="privacy" style="--x:25%;--y:29%"><img src="agent-1.webp" alt="">Privacy</button>
+              <button data-agent="invites" style="--x:78%;--y:30%"><img src="agent-2.webp" alt="">Invites</button>
+              <button data-agent="offline" style="--x:31%;--y:79%"><img src="agent-4.webp" alt="">Offline</button>
+              <button data-agent="sync" style="--x:67%;--y:80%"><img src="agent-9.webp" alt="">Sync</button>
+              <button data-agent="events" style="--x:7%;--y:51%"><img src="agent-17.webp" alt="">Events</button>
+              <button data-agent="access" style="--x:37%;--y:8%"><img src="agent-23.webp" alt="">Access</button>
+              <button data-agent="links" style="--x:93%;--y:47%"><img src="agent-29.webp" alt="">Links</button>
+              <button data-agent="email" style="--x:69%;--y:8%"><img src="agent-32.webp" alt="">Email</button>
+              <button data-agent="retry" style="--x:88%;--y:85%"><img src="agent-17.webp" alt="">Retries</button>
+            </div>
+            <p class="hint">Select an agent to see its work</p>
+          </div>
+          <div id="work" class="view" hidden>
+            <article>
+              <h3>Launch review</h3>
+              <p>Open a task to hear from the agent working on it.</p>
+              <div class="task-list">
+                <button data-agent="privacy">Check private events <small id="privacy-state">Question</small><svg><use href="#arrow"/></svg></button>
+                <button data-agent="invites">Test invitation links <small>In progress</small><svg><use href="#arrow"/></svg></button>
+                <button data-agent="offline">Check offline access <small>Complete</small><svg><use href="#arrow"/></svg></button>
+                <button data-agent="sync">Review sync retries <small>In progress</small><svg><use href="#arrow"/></svg></button>
+              </div>
+            </article>
+          </div>
+          <div id="messages" class="view" hidden>
+            <article aria-live="polite">
+              <small>Privacy · Claude Code</small>
+              <h3>What should teammates see when an event is private?</h3>
+              <p id="question">Choose a reply to send to the agent in this demo.</p>
+              <div class="choices">
+                <button class="btn" data-answer="busy">Show a busy block</button>
+                <button class="btn" data-answer="hidden">Hide the event</button>
+              </div>
+              <button class="text" data-go="files" hidden>Review changes <svg><use href="#arrow"/></svg></button>
+            </article>
+          </div>
+          <div id="files" class="view" hidden>
+            <article>
+              <small>Daylight / Event.swift</small>
+              <h3>Private event visibility</h3>
+              <p id="summary">Preview the suggested change. Try a different decision in Inbox to see how the code changes.</p>
+              <pre><code>  if event.isPrivate {
+<span class="removed">−     return .details(event)</span>
+<span id="change">+     return .busy</span>
+  }</code></pre>
+              <button class="text" data-go="messages">Go to Inbox <svg><use href="#arrow"/></svg></button>
+            </article>
+          </div>
+          <dialog id="agent" aria-labelledby="agent-title">
+            <button class="dismiss" aria-label="Close agent"><svg><use href="#close"/></svg></button>
+            <small id="provider"></small>
+            <h3 id="agent-title"></h3>
+            <p id="update"></p>
+            <button class="text" data-go="work"><span>See tasks</span><svg><use href="#arrow"/></svg></button>
+          </dialog>
+        </div>
+      </div>
+      <p class="caption"><button class="preview">View the Mac app screenshot <svg><use href="#external"/></svg></button></p>
+      <dialog id="screenshot" aria-label="Mac workspace screenshot">
+        <button class="dismiss" aria-label="Close screenshot"><svg><use href="#close"/></svg></button>
+        <img src="mac-workspace.webp" alt="Daylight launch review in Multplx for Mac, showing the agent graph, Tasks widget and orchestrator chat." fetchpriority="low" width="2720" height="1760">
+      </dialog>
+    </section>
+
+    <section id="features" class="wrap split" aria-labelledby="features-title">
+      <div><p class="kicker">Features</p><h2 id="features-title">Stay in control<br>as work unfolds.</h2></div>
+      <div class="details">
+        <details open>
+          <summary>Choose the right agent for each job</summary>
+          <p>Use the accounts you already have. Ask Claude Code to research a change, Cursor to implement it and Codex to review it. Choose a model for each task in chat or through Inbox.</p>
+        </details>
+        <details>
+          <summary>Steer a conversation mid-task</summary>
+          <p>Select an agent on the graph to open its chat or timeline. Queue a follow-up, guide a running Codex or Claude turn, or pause one conversation while others continue. Steering Cursor restarts its request with your guidance.</p>
+        </details>
+        <details>
+          <summary>Keep project changes separate</summary>
+          <p>Register a local Git repository. Each implementation task gets a separate checkout so agents can work in parallel. Inspect the changes in Files and decide what to merge.</p>
+        </details>
+        <details>
+          <summary>Find decisions in one Inbox</summary>
+          <p>Answer questions, check who requested a tool and what it can access, then approve or decline. Return to Results when you’re ready to review the outcome.</p>
+        </details>
+        <details>
+          <summary>Customize Home with 17 widgets</summary>
+          <p>Arrange and resize Tasks, Usage, Performance and Notes around your graph. Connect GitHub to see pull requests and checks in the Git &amp; Pull Requests widget.</p>
+        </details>
+        <details>
+          <summary>Switch sessions without stopping work</summary>
+          <p>Start a new session with its own graph and orchestrator while earlier agents keep working. Return through Chat history to pick up the conversation and review its Inbox.</p>
+        </details>
+        <details>
+          <summary>Bring your tools and skills</summary>
+          <p>Connect MCP servers and assign reusable skills from the tool library. Check an agent’s permissions and choose which integrations it can use.</p>
+        </details>
+      </div>
+    </section>
+    <section id="install" aria-labelledby="install-title">
+      <div class="wrap split">
+        <div>
+          <p class="kicker">Installation</p>
+          <h2 id="install-title">Get Multplx<br>for Mac.</h2>
+          <p>Apple silicon · macOS 14 or later<br>Requires <a href="https://brew.sh/">Homebrew <svg><use href="#external"/></svg></a></p>
+        </div>
+        <div class="steps">
+          <h3>1. Install in Terminal</h3>
+          <div class="command"><code>brew install kashyaptan/multplx/multplx</code><button aria-label="Copy install command"><svg><use href="#copy"/></svg></button></div>
+          <h3>2. Open the Mac app</h3>
+          <div class="command"><code>multplx --app</code><button aria-label="Copy launch command"><svg><use href="#copy"/></svg></button></div>
+          <p>Running <code>multplx</code> alone opens the command-line interface.</p>
+          <h3>3. Connect a provider</h3>
+          <p>Follow setup to connect the CLI and account for Codex, Claude Code or Cursor Agent. Provider charges may apply. New sessions request full access by default. Review permissions before starting.</p>
+          <a class="text" href="https://github.com/KashyapTan/Multplx/blob/main/docs/mac-getting-started.md">Read the setup guide <svg><use href="#external"/></svg></a>
+          <p role="status" id="feedback"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="#top"><img src="mark.svg" alt="">Multplx</a>
+    <a href="https://github.com/KashyapTan/Multplx">GitHub</a>
+    <a href="https://github.com/KashyapTan/Multplx/blob/main/docs/mac-app.md">Mac guide</a>
+    <a href="multplx-license.txt">MIT License</a>
+  </footer>
+</body>
+</html>
