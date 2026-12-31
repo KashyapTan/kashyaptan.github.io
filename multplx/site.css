@@ -1,216 +1,298 @@
-/* Montserrat 9.000, Latin subset. See OFL.txt. Native artwork from Multplx
-   5dfd8fff, distributed under multplx-license.txt. */
 @font-face {
-  font-family: Montserrat;
-  src: url(montserrat.woff2) format("woff2");
+  font-family: Inter;
+  src: url(inter.woff2) format("woff2");
   font-weight: 100 900;
   font-display: swap;
 }
 :root {
-  --line: #ffffff21;
-  --muted: #aaa;
-  --wrap: min(86vw, 1320px);
   color-scheme: dark;
-  scroll-behavior: smooth;
-  scroll-padding-top: 40px;
-  background: #050505;
-  color: #f6f6f6;
-  font: 460 16px/1.6 Montserrat, sans-serif;
-  letter-spacing: -.025em;
+  --nav: 76px;
+  --line: rgb(255 255 255 / .13);
+  --fg: #f8f8f8;
+  --secondary: #adadb1;
+  --edge: clamp(24px, 6vw, 112px);
+  background: #030303;
+  color: var(--fg);
+  font: 430 16px/1.5 Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: -.023em;
+  -webkit-font-smoothing: antialiased;
+  scroll-padding-top: calc(var(--nav) + 24px);
 }
 * { box-sizing: border-box }
-[hidden], .symbols, .menu { display: none !important }
 body, h1, h2, h3, p, ul, button { margin: 0; padding: 0 }
-a, button, summary { color: inherit; text-decoration: none; cursor: pointer; transition: color .2s, background .2s, border-color .2s }
-button { font: inherit; letter-spacing: inherit; border: 0; background: none }
-button, a { -webkit-tap-highlight-color: transparent }
-:focus-visible { outline: 2px solid white; outline-offset: 4px }
-.skip { position: absolute; top: -100px; z-index: 10; padding: .75rem; background: black }
-.skip:focus { top: 0 }
-svg { width: 1.15em; height: 1.15em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; vertical-align: -.18em }
-.wrap { width: var(--wrap); margin-inline: auto }
-header, nav, .brand, .git, footer, .actions, .btn, .providers, li, .toolbar, .tabs, .tabs button, .task-list button, .text, .choices, .command, .intro {
-  display: flex; align-items: center;
+body { overflow-wrap: break-word }
+a { text-decoration: none }
+a, button { color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: color .18s, background-color .18s, border-color .18s, box-shadow .18s }
+button { background: none; border: 0; font: inherit; letter-spacing: inherit }
+[hidden], .symbols, .menu { display: none !important }
+img { display: block; max-width: 100%; height: auto }
+svg { width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0 }
+.wrap { width: min(1100px, 100% - 2 * var(--edge)); margin-inline: auto }
+:focus-visible { outline: 2px solid #fff; outline-offset: 4px }
+[tabindex="-1"]:focus { outline: 0 }
+.skip { position: fixed; z-index: 8; left: 12px; top: -100px; padding: 12px; background: black }
+.skip:focus { top: 10px }
+header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 5;
+  transition: background-color .24s;
+  border-bottom: 1px solid #ffffff12;
 }
-header { height: 96px; position: relative; z-index: 2; justify-content: space-between }
-.brand { letter-spacing: -.055em; font-size: 23px; font-weight: 620; gap: 9px; color: white }
-.brand img { width: 1.54em }
-nav, footer, .git { font-size: 14px; font-weight: 520; color: #c2c2c2 }
-nav { gap: clamp(26px, 3vw, 48px); position: absolute; left: 50%; transform: translateX(-50%) }
-nav a:hover, footer a:hover, .caption button:hover { color: white }
-a svg:not(.apple, .down) { width: 1em; margin-left: .12em }
-.git { border-radius: 100px; padding: 8px 17px; color: white; background: #ffffff09; border: 1px solid #ffffff38; gap: 5px }
-.git:hover, .btn:hover, .motion:hover { background: #ffffff1c; border-color: #ffffff65 }
-
-/* The horizon stays centered on the same point in the image and the particle canvas. */
-.hero { isolation: isolate; position: relative; display: grid; align-items: center; min-height: clamp(690px, 59vw, 940px); margin-top: -96px; padding-top: 85px; overflow: hidden }
-.scene, .hole, #dust, .scene::before { position: absolute; inset: 0; pointer-events: none }
-.scene { z-index: -1; background: linear-gradient(to bottom, #020202 85%, #050505) }
-.scene::before, .demo::before, #install::before { content: ""; background: url(stars.webp) center / 880px auto; opacity: .65 }
-.scene::before { mask-image: linear-gradient(black 70%, transparent), linear-gradient(90deg, #0005, black 65%); mask-composite: intersect }
-.hole { inset: 52% auto auto 74%; width: min(95vw, 1540px); transform: translate(-50%, -50%); mask-image: linear-gradient(90deg, transparent 12%, black 31%); mix-blend-mode: screen }
-.hole img, #dust { width: 100%; height: auto; display: block }
-#dust { height: 100% }
-.lead { padding-block: 54px }
-h1, h2, h3 { text-wrap: balance; font-weight: 550 }
-h1 { font-size: clamp(50px, 5.6vw, 86px); line-height: 1.08; letter-spacing: -.055em; background: linear-gradient(167deg, white 23%, #aaa 86%); color: transparent; background-clip: text; width: fit-content }
-.lead p { margin-block: 26px 34px; color: #b6b6b6; width: min(36vw, 475px); font-size: clamp(17px, 1.45vw, 22px); line-height: 1.53; letter-spacing: -.03em; text-wrap: balance }
-.actions, .choices { gap: 12px }
-.btn { padding: 0 23px; min-height: 52px; border-radius: 100px; border: 1px solid #ffffff36; background: #ffffff09; gap: 10px; font-size: 15px; font-weight: 550; justify-content: center; white-space: nowrap }
-.apple { width: 20px; height: 20px; fill: currentColor; stroke: none }
-.primary { background: #f9f9f9; color: #070707; font-weight: 620 }
-.primary:hover { background: #dbdbdb }
-.down { transform: rotate(90deg) }
-.providers { list-style: none; gap: clamp(19px, 2vw, 30px); margin-top: 42px; font-size: 15px; font-weight: 550; color: #a9a9a9 }
-.providers li { gap: 8px }
-.providers img { width: 22px; height: 22px; object-fit: contain; filter: grayscale(1) brightness(1.5); opacity: .72 }
-.providers li:first-child img { transform: scale(1.65) }
-.motion, .menu, .dismiss, .command button { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 50% }
-.motion { position: absolute; right: max(4vw, (100vw - 1380px)/2); bottom: 7%; border: 1px solid var(--line); color: #ccc; width: 38px; height: 38px }
-.motion svg { stroke-width: 2.6 }
-
-/* Guided example */
-#workspace { padding-block: clamp(60px, 7vw, 120px) clamp(80px, 10vw, 155px); scroll-margin-top: -55px }
-.intro { justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 46px }
-.kicker { font-size: 13px; font-weight: 580; color: #aaa; letter-spacing: .015em; margin-bottom: 18px; display: flex; align-items: center; gap: 10px }
-.kicker::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: white; box-shadow: 0 0 9px white }
-h2 { font-size: clamp(35px, 4.2vw, 65px); line-height: 1.09; letter-spacing: -.05em }
-.intro > p { color: var(--muted); max-width: min(42%, 476px); font-size: clamp(15px, 1.18vw, 18px) }
-.demo { isolation: isolate; position: relative; overflow: hidden; border-radius: 23px; border: 1px solid #ffffff30; background: radial-gradient(ellipse, #191919, #0a0a0a 75%); box-shadow: 0 0 85px #fff1, inset 0 1px #fff1; font-family: -apple-system, BlinkMacSystemFont, Montserrat, sans-serif; padding: 22px 28px }
-.demo::before { position: absolute; inset: 0; z-index: -1; opacity: .38 }
-.toolbar { display: grid; grid-template-columns: 1fr auto 1fr }
-.toolbar .brand { font-size: 17px; gap: 7px }
-.toolbar small { justify-self: end }
-.tabs { padding: 4px; background: #191919; border: 1px solid var(--line); border-radius: 14px }
-.tabs button { font-size: 14px; border-radius: 10px; gap: 7px; padding: 8px 16px; color: #ccc; justify-content: center }
-.tabs button:hover, .task-list button:hover, .dismiss:hover, .command button:hover { background: #ffffff0b; color: white }
-.tabs button[aria-pressed="true"] { background: #393939; color: white; box-shadow: 0 1px 4px #0002 }
-.panels { position: relative; min-height: clamp(482px, 39vw, 580px); display: grid }
-.view { display: grid; place-items: center; padding: 30px 0 }
-#team { grid-template-rows: 1fr auto; padding: 32px 0 10px; gap: 30px }
-.map { position: relative; width: min(85%, 740px); height: 100% }
-.branches { position: absolute; inset: 0; width: 100%; height: 100% }
-.branches path { stroke: #999; stroke-width: 1; opacity: .52; vector-effect: non-scaling-stroke }
-.map button { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%); min-width: 46px; height: 45px; padding-top: 42px; color: #bbb; font-size: 13px; font-weight: 480 }
-.map img { position: absolute; left: 50%; top: 50%; width: 35px; transform: translate(-50%, -50%); transition: width .35s, filter .35s }
-.map button:nth-of-type(-n+5) img { width: 46px }
-.map button:first-of-type { padding-top: 67px; height: 68px; color: white }
-.map button:first-of-type img { width: 142px; transform: translate(-50%, -50%) rotate(-17deg) }
-.map button:hover, .map button:focus-visible { color: white }
-.map button:is(:hover, :focus-visible) img { filter: brightness(1.65) drop-shadow(0 0 10px #fffa) }
-.hint, .caption { color: #a5a5a5; font-size: 14px; text-align: center }
-.caption { margin-top: 22px; font-size: 13px }
-.caption button { color: #ccc }
-article, dialog { width: min(100%, 535px); border: 1px solid var(--line); border-radius: 20px; background: #171717; padding: 30px; box-shadow: 0 14px 40px #0008 }
-small { color: #aaa; font-size: 14px; font-weight: 490 }
-h3 { font-size: 24px; line-height: 1.28; letter-spacing: -.045em }
-small + h3 { margin-top: 14px }
-article p, dialog p { color: #bfbfbf; font-size: 16px; margin-top: 12px }
-.task-list, .choices, .text, pre { margin-top: 24px }
-.task-list button { gap: 12px; width: 100%; padding: 13px 0; border-top: 1px solid var(--line); text-align: left }
-.task-list small { margin-left: auto; white-space: nowrap }
-.task-list svg { width: 14px }
-.choices .btn { padding-inline: 18px; min-height: 46px }
-.text { font-weight: 570; gap: 7px; width: fit-content }
-.text:hover, #install p a:hover { text-decoration: underline; text-underline-offset: 4px }
-pre { overflow-x: auto; background: #0d0d0d; font-size: 15px; padding: 14px; border-radius: 10px }
-.removed { opacity: .65; text-decoration: line-through }
-#change { background: #fff2 }
-dialog { max-width: calc(100% - 36px); color: #fff }
-dialog::backdrop { background: #000b }
-.dismiss { position: absolute; top: 12px; right: 12px }
-
-/* Capability details and setup */
-.split { display: grid; grid-template-columns: 45% 50%; justify-content: space-between; padding-block: clamp(80px, 9vw, 140px) }
-#features { border-top: 1px solid var(--line); scroll-margin-top: -60px }
-details { border-bottom: 1px solid var(--line) }
-summary { display: flex; align-items: center; justify-content: space-between; font-size: clamp(17px, 1.43vw, 22px); list-style: none; color: #d2d2d2; font-weight: 530; letter-spacing: -.035em; padding-block: 24px; gap: 16px }
-summary::-webkit-details-marker { display: none }
-summary:hover, details[open] summary { color: white }
-summary::after { content: "+"; font-size: 27px; font-weight: 360; line-height: 1 }
-details[open] summary::after { content: "−" }
-details p { margin: -8px 8% 25px 0; color: var(--muted) }
-#install { position: relative; isolation: isolate; border-block: 1px solid var(--line); background: radial-gradient(ellipse at 10% 130%, #222, transparent 64%) }
-#install::before { position: absolute; inset: 0; z-index: -1; mask-image: linear-gradient(90deg, black, transparent 60%) }
-#install p:not(.kicker) { color: #bbb; margin-top: 16px; font-size: 15px }
-#install p a { color: white }
-.steps h3 { font-size: 19px }
-.steps h3:not(:first-child) { margin-top: 30px }
-.command { background: #111; border-radius: 12px; border: 1px solid #ffffff28; padding: 8px 8px 8px 18px; margin-top: 14px; gap: 10px; justify-content: space-between }
-code { font: 14px/1.65 'SFMono-Regular', Menlo, monospace; letter-spacing: 0; overflow-wrap: anywhere }
-#install #feedback:not(:empty) { position: fixed; bottom: 18px; right: 18px; border: 1px solid #444; border-radius: 12px; background: #181818; color: white; padding: 10px 16px; max-width: 90vw }
-footer { gap: 30px; padding-block: 48px }
-footer .brand { margin-right: auto; font-size: 18px }
-
-@media (min-width: 1620px) {
-  .hole { left: calc(50% + 390px) }
+header.scrolled, header.open { background: #050505dc; -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px) }
+.nav-wrap, nav, .github, .actions, .button, .selector, .selector button, .providers, .providers li, .guide, .terminal div, .terminal button, footer, h3 {
+  display: flex;
+  align-items: center;
 }
-@media (max-width: 990px) {
-  .hero { min-height: 650px }
-  .hole { width: 92vw; left: 79%; top: 47% }
-  .lead p { width: 44vw }
-  .btn { min-height: 48px; padding-inline: 17px; font-size: 14px }
-  .toolbar { display: flex; justify-content: center }
-  .toolbar > :not(.tabs) { display: none }
-  .split { grid-template-columns: 39% 55% }
-  .map { width: 95% }
+.nav-wrap {
+  width: min(1336px, 100% - 2 * var(--edge));
+  height: var(--nav);
+  margin: 0 auto;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -.018em;
 }
-@media (max-width: 760px) {
-  :root { --wrap: 88vw }
-  header { height: 72px; gap: 12px }
-  .brand { font-size: 20px; gap: 6px }
-  .menu { display: grid !important; margin-right: -10px; font-size: 20px }
-  .git { margin-left: auto; font-size: 13px; padding: 6px 14px }
-  nav { display: none; top: 68px; background: #111; border: 1px solid var(--line); border-radius: 16px; width: 100%; padding: 8px }
+.brand { margin-left: -5px; display: block }
+nav { position: absolute; left: 50%; transform: translateX(-50%); gap: clamp(24px, 2.7vw, 48px) }
+nav a { display: flex; align-items: center; gap: 4px; padding: 10px 0; color: #bcbcbf }
+nav a:hover, nav [aria-current], footer a:hover, .guide:hover { color: white }
+nav svg { width: 13px; height: 13px; opacity: .8 }
+.github { gap: 9px; border: 1px solid #ffffff35; border-radius: 22px; padding: 8px 16px; background: #ffffff08 }
+.github svg { width: 18px; height: 18px }
+.github:hover, .film:hover, .dismiss:hover { background-color: #ffffff20; border-color: #ffffff58 }
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip visible;
+  text-align: center;
+  padding: clamp(146px, 11.6vw, 206px) 20px clamp(184px,16.4vw,310px);
+  --art: clamp(1300px, 100vw, 2560px);
+}
+.sky {
+  position: absolute;
+  inset: 0 0 -160px;
+  background: url(lunar.webp) center calc(100% - 160px + var(--art) * .075) / var(--art) auto no-repeat, #000;
+  mask-image: linear-gradient(transparent calc(100% - 160px - var(--art) * .359), black calc(100% - 160px - var(--art) * .29), #000 79%, transparent 100%);
+  z-index: -1;
+  pointer-events: none;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url(stars.webp) center top / cover;
+  opacity: .45;
+  mask-image: linear-gradient(black, transparent 80%);
+  z-index: -1;
+  pointer-events: none;
+}
+h1,h2,h3 { line-height: 1.04; font-weight: 550; text-wrap: balance }
+h1 {
+  font-size: clamp(76px,7.65vw,136px);
+  letter-spacing: -.069em;
+  word-spacing: .023em;
+  padding: .06em .09em .11em 0;
+  background: linear-gradient(174deg, white 26%, #f1f1f1 50%, #a7a7a9 96%);
+  background-clip: text;
+  color: transparent;
+}
+.hero p { margin: 13px auto 0; font-size: clamp(18px,1.46vw,24px); color: #c2c2c6; letter-spacing: -.034em; font-weight: 410; line-height: 1.46; text-wrap: balance }
+.actions { justify-content: center; gap: 14px; margin-top: 32px }
+.button { font-size: 15px; line-height: 1; height: 50px; border-radius: 32px; gap: 9px; padding: 0 23px; font-weight: 530; letter-spacing: -.024em }
+.button.install { background: linear-gradient(#fff, #e5e5e6); color: #101012; box-shadow: 0 1px 0 white inset, 0 0 32px #ffffff14 }
+.button.install:hover { box-shadow: 0 0 30px #ffffff33; background: white }
+.apple { fill: currentColor; stroke: none; width: 19px; height: 19px; margin-top: -2px }
+.film { border: 1px solid #ffffff36; background: #ffffff10; box-shadow: inset 0 1px 0 #ffffff10 }
+.film span { color: #a6a6a8; font-size: .91em; font-variant-numeric: tabular-nums }
+.film svg { width: 15px; height: 15px }
+/* Unaltered window captures, one common aspect ratio to keep the controls still. */
+.workspace { position: relative; width: min(1056px, 100% - 2 * var(--edge)); padding-bottom: clamp(60px,7vw,112px) }
+.display {
+  position: relative;
+  border-radius: 17px;
+  padding: 5px;
+  background: linear-gradient(152deg, #ffffff36, #ffffff0d 26%, #ffffff1a);
+  box-shadow: 0 0 0 1px #ffffff35, 0 -1px 1px #ffffff50, 0 1px 3px black inset, 0 24px 68px #0009;
+}
+.shot { display: block; cursor: zoom-in; border-radius: 12px; overflow: hidden; background: #090909 }
+.shot img { width: 100% }
+.expand, .dismiss, .zoom { display: grid; place-items: center; position: absolute; border: 1px solid #ffffff32; border-radius: 50%; width: 42px; height: 42px; background: #161616ee }
+.expand { right: 20px; bottom: 20px; opacity: 0; transition: opacity .2s }
+.shot:hover .expand, .shot:focus-visible .expand { opacity: 1 }
+.selector { justify-content: center; gap: 2px; margin: 30px auto 18px; padding: 4px; background: #121213; border: 1px solid var(--line); border-radius: 40px; width: fit-content; position: relative }
+.selector button { font-size: 14px; font-weight: 500; gap: 8px; height: 39px; padding: 0 18px; border-radius: 28px; color: var(--secondary) }
+.selector button:hover { color: white }
+.selector button[aria-pressed=true] { color: white; background: #303032; box-shadow: inset 0 0 0 1px #ffffff13, 0 1px 5px #0004 }
+.captions { max-width: 635px; margin: auto; min-height: 3em; text-align: center; color: var(--secondary); line-height: 1.58; text-wrap: balance }
+strong { color: var(--fg); font-weight: 540 }
+.block { border-top: 1px solid var(--line); padding-block: clamp(75px,8.5vw,140px); scroll-margin-top: -24px }
+h2 { font-size: clamp(52px,5.15vw,84px); letter-spacing: -.066em; margin-left: -.05em }
+h3 { gap: 9px; font-size: clamp(22px,1.75vw,27px); line-height: 1.2; letter-spacing: -.045em }
+h3 svg { width: 1em; height: 1em }
+.block p { font-size: clamp(16px,1.21vw,18px); line-height: 1.55; letter-spacing: -.024em; color: var(--secondary); margin-top: 12px; text-wrap: pretty }
+.grid { display: grid; grid-template-columns: 1.35fr 1fr 1.35fr; gap: 18px; margin-top: clamp(36px,4.6vw,76px) }
+.grid article {
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  overflow: hidden;
+  background: #0d0d0e;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.grid article > div:first-child { padding: clamp(25px,2.75vw,44px) clamp(24px,2.8vw,48px) 0 }
+.grid article p { max-width: 31em }
+.grid .wide { grid-column: span 2 }
+.visual {
+  grid-template-columns: minmax(0, 1fr);
+  min-height: clamp(230px,21.5vw,315px);
+  margin-top: 18px;
+  background: radial-gradient(ellipse 76% 75% at 58% 78%, #ffffff14, transparent);
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+.visual::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url(stars.webp) center / cover;
+  opacity: .45;
+  mask-image: linear-gradient(transparent,black);
+  z-index: -1;
+}
+.detail img { width: 100% }
+.detail { display: block; cursor: zoom-in }
+.visual .detail { width: 86%; margin-block: 20px; filter: drop-shadow(0 16px 19px #0008) }
+.visual img { width: 100%; border-radius: 12px }
+.references .detail { width: 83%; border-radius: 14px }
+.git .detail { width: min(65%,246px); border-radius: 13px }
+.widgets .detail { width: 83%; border-radius: 13px }
+.setup { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8%; align-items: center }
+.setup > *, .grid > * { min-width: 0 }
+.providers { flex-wrap: wrap; column-gap: clamp(14px,1.8vw,32px); row-gap: 14px; margin: 32px 0 52px; list-style: none }
+.providers li { gap: 8px; font-weight: 525; letter-spacing: -.03em }
+.providers img { width: 25px; height: 25px; object-fit: contain; filter: grayscale(1) brightness(1.5) }
+.provider-shot { padding: 6% 11%; background: radial-gradient(ellipse at center,#ffffff12,transparent 68%), url(stars.webp) center / cover; mask-image: radial-gradient(ellipse 70% 68%,#000 68%,transparent) }
+.provider-shot img { width: 100%; border-radius: 18px }
+.tool-copy article + article { margin-top: 32px; padding-top: 32px; border-top: 1px solid var(--line) }
+.tool-copy img { margin-top: 24px; border-radius: 9px }
+#install { text-align: center; position: relative; isolation: isolate; background: radial-gradient(ellipse at 50% 100%,#191919,transparent 65%) }
+#install::before { content:""; position: absolute; inset: 0; background: url(stars.webp) center / cover; mask-image: linear-gradient(transparent,black); opacity: .6; z-index: -1 }
+.seal { margin: 0 auto 24px }
+#install h2 { margin-bottom: 22px }
+#install p a { text-decoration: underline; text-underline-offset: .2em; text-decoration-color: #666 }
+.terminal { width: min(100%, 645px); margin: 36px auto 24px; background: #111113; border: 1px solid #ffffff27; border-radius: 15px; overflow: hidden; text-align: left; color: #ececef; box-shadow: 0 24px 60px #0006 }
+.terminal div { justify-content: space-between; padding: 0 20px; color: #aaa; border-bottom: 1px solid var(--line); font-size: 14px }
+.terminal button { color: #e5e5e7; height: 47px; gap: 7px }
+.terminal button:hover { color: white }
+.terminal code { display: block; padding: 21px; font: 14px/1.7 ui-monospace, Menlo, monospace; user-select: all; overflow-wrap: anywhere }
+#install .next { font-size: 15px }
+.guide { gap: 7px; color: #e3e3e4; width: fit-content; margin: 22px auto 0; font-weight: 540 }
+.guide svg { transition: transform .2s }
+.guide:hover svg { transform: translateX(3px) }
+footer { border-top: 1px solid var(--line); gap: 25px; padding-block: 36px; color: var(--secondary); font-size: 14px }
+footer .brand { margin-right: auto }
+html:has(dialog[open]) { overflow: hidden }
+dialog { width: min(94vw, (100dvh - 124px) * 1.6, 1510px); max-width: none; max-height: none; padding: 0; overflow: visible; border: 0; background: transparent }
+dialog::backdrop { background: #000e; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px) }
+dialog:has(video:not([hidden])) { width: min(94vw, (100dvh - 124px) * 16 / 9, 1920px) }
+dialog img, dialog video { display: block; border-radius: 14px; background: #060606 }
+dialog img { margin: auto; max-height: calc(100dvh - 124px); object-fit: contain }
+dialog:has(.pan:not([hidden])) { width: fit-content; max-width: 94vw }
+.pan { max-width: 94vw; max-height: calc(100dvh - 124px); overflow: auto; overscroll-behavior: contain; border-radius: 14px }
+.pan img { cursor: zoom-in }
+.pan.zoomed img { max-width: max(180vw, 1080px); max-height: none; cursor: zoom-out }
+.zoom { right: 52px; top: -52px; width: auto; padding: 0 17px; border-radius: 30px; font-size: 14px }
+.zoom:hover { background: #292929 }
+dialog video { width: 100%; aspect-ratio: 16/9 }
+.dismiss { right: 0; top: -52px }
+@media (prefers-reduced-motion: no-preference) {
+  .sky { animation: sunrise 1.8s cubic-bezier(.16,1,.3,1) }
+  @keyframes sunrise { from { transform: translateY(32px); opacity: .35 } }
+  .shot img, .captions p, dialog[open] { animation: appear .32s ease-out }
+  @keyframes appear { from { opacity: .2; transform: translateY(4px) } }
+}
+@media(min-width: 761px) and (max-height: 940px) {
+  .hero { padding-top: clamp(120px,16svh,150px); padding-bottom: clamp(164px,22svh,208px); --art: clamp(1190px,100vw,1660px) }
+  h1 { font-size: clamp(76px, min(7.65vw,12svh),112px) }
+  .hero p { font-size: clamp(18px,1.46vw,21px) }
+}
+@media(min-width: 1661px) {
+  .sky { background-size: 100% calc(var(--art) * .434) }
+}
+@media(max-width: 950px) {
+  :root { --edge: 4.5vw }
+  .nav-wrap { font-size: 13px }
+  .brand img { width: 130px }
+  .grid { grid-template-columns: 1fr 1fr }
+  .grid .wide { grid-column: span 1 }
+  .visual { min-height: 215px }
+  .git .detail { max-width: 198px }
+  .providers { font-size: 14px; column-gap: 12px; margin: 24px 0 36px }
+  .providers img { width: 21px; height: 21px }
+  .setup { gap: 5% }
+  .provider-shot { padding-inline: 5% }
+  .setup h2 { font-size: 46px }
+}
+@media(max-width: 760px) {
+  :root { --nav: 64px; --edge: 5.3vw }
+  .menu { display: grid !important; width: 42px; height: 42px; place-items: center; margin-right: -9px; margin-left: 10px }
+  .menu svg { width: 21px; height: 21px }
+  .github { margin-left: auto; padding: 7px 12px; gap: 6px }
+  .github svg { width: 16px; height: 16px }
+  nav { display: none; inset: var(--nav) 0 auto; transform: none; padding: 8px var(--edge) 16px; border-bottom: 1px solid var(--line); background: #060606; font-size: 16px }
   header.open nav { display: block }
-  nav a { display: block; padding: 12px 18px }
-  .hero { margin-top: -72px; padding: min(78vw, 420px) 0 36px; min-height: 0 }
-  .hole { width: min(171vw, 920px); left: 50%; top: min(48vw, 258px); mask-image: linear-gradient(0deg, transparent 16%, black 36%, black 71%, transparent 93%) }
-  .lead { text-align: center; padding: 0 }
-  h1 { margin: auto; font-size: clamp(32px, 10.55vw, 64px) }
-  .lead p { width: min(100%, 400px); margin: 20px auto 25px; font-size: 16px }
-  .actions, .providers { justify-content: center }
-  .actions { gap: 9px }
-  .providers { font-size: 13px; margin-top: 32px; gap: 19px }
-  .providers img { width: 18px; height: 18px }
-  .motion { top: min(64vw, 334px); right: 6vw }
-  .btn { gap: 7px; padding-inline: clamp(10px, 4vw, 22px) }
-  .intro, .split { display: block }
-  .intro { margin-bottom: 26px }
-  .intro > p { max-width: none; margin-top: 18px }
-  .split { padding-block: 65px }
-  .details, .steps { margin-top: 28px }
-  .demo { padding: 12px }
-  .tabs { width: 100% }
-  .tabs button { font-size: 12px; padding: 7px 2px; flex-direction: column; gap: 4px; flex: 1 }
-  .tabs svg { font-size: 16px }
-  .map button { font-size: 11px }
-  .map button:first-of-type img { width: 105px }
-  .map button:nth-of-type(-n+5):not(:first-of-type) img { width: 40px }
-  .map button:first-of-type { height: 52px; padding-top: 50px }
-  .view { padding: 15px 0; min-width: 0 }
-  article, dialog { padding: 20px; min-width: 0 }
-  article h3, dialog h3 { font-size: 21px }
-  .task-list button { font-size: 14px; gap: 8px }
-  .task-list small { font-size: 12px }
-  .choices { flex-direction: column; align-items: stretch }
-  .caption { font-size: 12px }
-  .command code, pre code { font-size: 12px }
-  footer { gap: 14px; font-size: 12px; flex-wrap: wrap }
-  footer .brand { width: 100%; margin-bottom: 10px }
+  nav a { padding: 14px 0 }
+  .hero { padding: 142px var(--edge) 166px }
+  h1 { font-size: 11.55vw; padding-right: .05em }
+  .hero p { max-width: 27em; font-size: clamp(16px,3.3vw,18px); margin-top: 15px }
+  .hero br { display: none }
+  .actions { gap: 10px; margin-top: 26px }
+  .button { font-size: 14px; height: 46px; padding-inline: 18px; gap: 7px }
+  .button .apple { width: 17px }
+  .expand { width: 31px; height: 31px; bottom: 11px; right: 11px; opacity: 1; font-size: 12px }
+  .sky { mask-image: linear-gradient(transparent 16%,black 33%,black 75%,transparent 100%); background-position: 50% calc(100% - 160px + 79px); background-size: max(765px,130%) 485px }
+  .display { padding: 3px; border-radius: 12px }
+  .shot { border-radius: 9px }
+  .selector { width: 100%; max-width: 480px; gap: 0; margin-top: 22px; padding: 3px; border-radius: 17px }
+  .selector button { height: 53px; font-size: 12px; gap: 4px; padding: 0 5px; flex: 1 auto; flex-direction: column; justify-content: center; white-space: nowrap; border-radius: 14px }
+  .selector svg { width: 18px; height: 18px }
+  .captions { min-height: 5em; max-width: 420px; font-size: 15px }
+  .captions strong { display: block }
+  .workspace { padding-bottom: 48px }
+  h2, .setup h2 { font-size: clamp(40px,9.25vw,56px) }
+  .grid, .setup { grid-template-columns: minmax(0, 1fr) }
+  .grid { gap: 16px }
+  .block { padding-block: 64px }
+  .grid article { border-radius: 18px }
+  .grid article > div:first-child { padding: 26px 25px 0 }
+  .visual { height: auto; padding: 5% 0 9%; min-height: 170px }
+  .visual .detail { max-width: 460px; margin-block: 0 }
+  .references .detail { max-width: 324px }
+  .git .detail { max-width: 215px }
+  .setup { gap: 24px }
+  .provider-shot { padding: 14px 5%; max-width: 410px; margin: auto }
+  .providers { font-size: clamp(13px,3.4vw,16px); gap: 5vw }
+  .providers li { gap: 6px }
+  .tool-copy article + article { margin-top: 24px; padding-top: 24px }
+  .seal { width: 60px }
+  footer { gap: 16px; flex-wrap: wrap; font-size: 13px }
+  footer .brand { width: 100%; margin-bottom: 14px }
+  .pan.zoomed img { max-width: max(185vw, 760px) }
+  .terminal div { font-size: 13px; padding-inline: 14px }
+  .terminal code { padding: 14px; font-size: 13px }
 }
-@media (max-width: 380px) {
-  .btn { font-size: 13px; padding-inline: 9px }
-  .providers { gap: 12px; font-size: 12px }
-  .providers li { gap: 5px }
-  .task-list svg { display: none }
+@media(max-width: 420px) {
+  .film span { display: none }
+  .button { padding-inline: 15px }
+  .selector button { font-size: 11px; padding-inline: 2px }
+  .hero p { max-width: 335px }
 }
-@media (prefers-reduced-motion: reduce) {
-  :root { scroll-behavior: auto }
-  * { transition: none !important }
+@media(max-width: 355px) {
+  .button { padding-inline: 10px; font-size: 13px }
+  .selector button { font-size: 10px }
+  .providers { gap: 10px }
 }
-.preview { padding-block: 10px }
-#screenshot { padding: 0; width: min(94vw, 1400px); background: #080808 }
-#screenshot .dismiss { background: #222; z-index: 1 }
-#screenshot img { display: block; width: 100%; height: auto; max-height: 88vh; object-fit: contain }
-.choices [aria-pressed="true"] { background: #eee; color: #111 }
