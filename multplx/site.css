@@ -169,7 +169,90 @@ h3 svg { width: 1em; height: 1em }
 .visual img { width: 100%; border-radius: 12px }
 .references .detail { width: 83%; border-radius: 14px }
 .git .detail { width: min(65%,246px); border-radius: 13px }
-.widgets .detail { width: 83%; border-radius: 13px }
+.browse-widgets, .widget-guide, .copy-example { display: flex; align-items: center; gap: 7px; width: fit-content; font-size: 15px; font-weight: 520; min-height: 40px; margin-top: 10px }
+.browse-widgets:hover svg, .widget-guide:hover svg { transform: translateX(3px) }
+.widget-pair { grid-template-columns: 43fr 54fr; padding-inline: 9%; gap: 5%; min-height: 0; flex: 1; margin-top: 0 }
+.widget-pair .detail { width: 100%; margin: 0 }
+.widget-pair .detail:first-child { margin-block: 18px 66px }
+.widget-pair .detail:last-child { margin-block: 65px 32px }
+.widget-pair img { box-shadow: 0 0 0 1px #ffffff17; border-radius: 7% / 9% }
+.grid .custom-widgets { display: grid; grid-column: 1 / -1; grid-template-columns: 1fr 1fr; align-items: center }
+.grid .custom-widgets .custom-copy { padding: clamp(32px,4.2vw,68px) 0 clamp(32px,4.2vw,68px) clamp(24px,2.8vw,48px) }
+.custom-copy h3 { font-size: clamp(34px,3.3vw,50px); line-height: 1.06; letter-spacing: -.06em }
+.custom-copy p, .widget-guide { margin-top: 20px }
+.widget-example {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  height: 100%;
+  padding: 40px 8%;
+  background: radial-gradient(ellipse at center,#ffffff15,transparent 70%);
+}
+.widget-example::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url(stars.webp) center / cover;
+  mask-image: linear-gradient(to right, transparent,black 42%);
+  opacity: .65;
+}
+.example-request, .checklist {
+  width: min(100%,338px);
+  border-radius: 18px;
+  border: 1px solid #ffffff29;
+  background: linear-gradient(140deg,#1e1e20,#131314);
+  padding: 18px 22px;
+  box-shadow: 0 16px 30px #0004;
+}
+.example-request { position: relative }
+.example-request p { margin: 0; font-size: 15px; color: #f1f1f3; line-height: 1.45 }
+.copy-example { margin: 6px 0 -8px; color: #bfbfc2; font-size: 13px; min-height: 34px }
+.copy-example:hover { color: white }
+.example-request::after { content: ""; position: absolute; width: 1px; height: 32px; top: 100%; left: 50%; background: linear-gradient(#ffffff32,#fff) }
+.checklist { background: #0a0a0bf7; margin-top: 32px; border-color: #ffffff40; box-shadow: 0 -8px 45px #ffffff0b, 0 16px 30px #0005 }
+.checklist-head, .checklist label { display: flex; align-items: center; gap: 10px }
+.checklist-head { margin-bottom: 10px; padding-bottom: 13px; border-bottom: 1px solid var(--line) }
+.checklist-head strong { font-size: 17px; letter-spacing: -.035em }
+.checklist-head output { margin-left: auto; color: #c8c8cc; font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap }
+.checklist-head svg { width: 26px; height: 26px; transform: rotate(-90deg); stroke-width: 3.5 }
+.checklist-head circle:first-child { stroke: #38383a }
+.checklist label { cursor: pointer; font-size: 15px; min-height: 36px; position: relative }
+.checklist label svg { border: 1px solid #89898c; border-radius: 50%; stroke: transparent; stroke-width: 2.5; padding: 1px }
+.checklist input { position: absolute; width: 18px; height: 18px; margin: 0; opacity: 0; cursor: pointer }
+.checklist input:focus-visible + svg { outline: 2px solid white; outline-offset: 3px }
+.checklist input:checked + svg { background: white; border-color: white; stroke: #111 }
+.checklist label:has(:checked) { color: #adadb1 }
+.example-hint { margin-top: 20px; color: #b1b1b6; text-align: center; font-size: 13px }
+#widget-library { width: min(94vw, 1000px); color: var(--fg) }
+.library-content { background: #111113; padding: clamp(24px,3vw,42px); border: 1px solid var(--line); border-radius: 22px; max-height: calc(100dvh - 132px); overflow: auto; overscroll-behavior: contain }
+.library-content h2 { font-size: clamp(27px,3.4vw,42px) }
+.library-content p { color: var(--secondary); margin: 12px 0 30px }
+.library-content ul { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,245px),1fr)); gap: 0 28px; list-style: none }
+.library-content li { display: flex; gap: 13px; padding: 15px 0; border-top: 1px solid var(--line) }
+.library-content li svg { margin-top: 2px }
+.library-content span { display: block; margin-top: 4px; color: var(--secondary); line-height: 1.4; font-size: 14px }
+@media(max-width: 760px) {
+  .grid .custom-widgets { grid-template-columns: minmax(0,1fr) }
+  .grid .custom-widgets .custom-copy { padding: 30px 25px 0 }
+  .widget-example { padding: 28px clamp(14px,5vw,30px) }
+  .widget-example::before { mask-image: linear-gradient(transparent,black 42%) }
+  .example-request, .checklist { padding: 16px }
+  .checklist label { min-height: 42px }
+  .checklist-head strong { font-size: 15px }
+}
+@media(max-width: 950px) {
+  .visual.widget-pair { padding: 0 6%; min-height: 0 }
+  .widget-pair .detail:first-child { margin-block: 10px 52px }
+  .widget-pair .detail:last-child { margin-block: 46px 26px }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .browse-widgets svg, .widget-guide svg { transition: transform .2s }
+  .checklist-head circle { transition: stroke-dasharray .32s ease }
+}
+
 .setup { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8%; align-items: center }
 .setup > *, .grid > * { min-width: 0 }
 .providers { flex-wrap: wrap; column-gap: clamp(14px,1.8vw,32px); row-gap: 14px; margin: 32px 0 52px; list-style: none }

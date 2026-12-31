@@ -17,8 +17,8 @@
   <link rel="icon" href="/multplx/mark.svg" type="image/svg+xml">
   <link rel="preload" href="/multplx/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/multplx/lunar.webp" as="image">
-  <link rel="stylesheet" href="/multplx/site.css?v=2">
-  <script defer src="/multplx/site.js?v=2"></script>
+  <link rel="stylesheet" href="/multplx/site.css?v=3">
+  <script defer src="/multplx/site.js?v=3"></script>
 </head>
 <body id="top">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -126,10 +126,42 @@
           <p>The Git widget finds pull requests in your session. Inspect diffs, check builds and approve changes inside Multplx.</p></div>
           <div class="visual git"><a class="detail" href="/multplx/screens/approval-detail.webp" aria-label="Enlarge screenshot. Pull request approval panel with passing Mac tests."><img src="/multplx/screens/approval-detail.webp" width="600" height="518" loading="lazy" alt="Pull request approval panel with passing Mac tests."></a></div>
         </article>
-        <article class="wide">
-          <div><h3>Build your own workspace</h3>
-          <p>Arrange and resize widgets around the graph. Keep a Kanban board beside your agents, track dependencies or build a custom widget.</p></div>
-          <div class="visual widgets"><a class="detail" href="/multplx/screens/widgetList-detail.webp" aria-label="Enlarge screenshot. Widget settings for Tasks, Dependencies, Questions, Decision History, Git and more."><img src="/multplx/screens/widgetList-detail.webp" width="2044" height="976" loading="lazy" alt="Widget settings for Tasks, Dependencies, Questions, Decision History, Git and more."></a></div>
+        <article class="wide" id="widgets">
+          <div>
+            <h3>17 built-in widgets</h3>
+            <p>See what’s blocking a task, answer several agents at once or check your token usage. Drag and resize widgets around your graph.</p>
+            <button class="browse-widgets" aria-haspopup="dialog" aria-controls="widget-library">Explore all 17 <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+          <div class="visual widget-pair">
+            <a class="detail" href="/multplx/screens/tasks-widget.webp" aria-label="Enlarge Tasks widget"><img src="/multplx/screens/tasks-widget.webp" width="430" height="334" loading="lazy" alt="Tasks widget showing the status of Layout, Docs, Release and Accessibility."></a>
+            <a class="detail" href="/multplx/screens/git-widget.webp" aria-label="Enlarge Git widget"><img src="/multplx/screens/git-widget.webp" width="538" height="398" loading="lazy" alt="Git widget showing a pull request for the desktop layout."></a>
+          </div>
+        </article>
+        <article class="custom-widgets" aria-labelledby="custom-title">
+          <div class="custom-copy">
+            <h3 id="custom-title">Build a widget<br>with a prompt.</h3>
+            <p>Describe a custom widget to an agent. Add your own controls, save data locally and pull in workspace activity, Git stats or a JSON feed. Multplx validates and installs it for you.</p>
+            <p><strong>Place it</strong> on Home, in the thread sidebar, above your chat or beside the composer.</p>
+            <p><strong>Open it</strong> in the inspector, across the full workspace or in a separate window.</p>
+            <a class="widget-guide" href="https://github.com/KashyapTan/Multplx/blob/main/docs/mac-app.md#create-a-custom-widget">Read the widget guide <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+          <div class="widget-example">
+            <div class="example-request">
+              <p>Build a release checklist for my thread sidebar. Track tests, docs and PR review. Show progress and save my checks.</p>
+              <button type="button" class="copy-example"><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy prompt</span></button>
+            </div>
+            <div class="checklist" role="group" aria-labelledby="checklist-title">
+              <div class="checklist-head">
+                <strong id="checklist-title">Release checklist</strong>
+                <output>2 of 3</output>
+                <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13"/><circle cx="16" cy="16" r="13" pathLength="3" stroke-dasharray="2 3"/></svg>
+              </div>
+              <label><input type="checkbox" checked><svg aria-hidden="true"><use href="#check"/></svg>Run tests</label>
+              <label><input type="checkbox" checked><svg aria-hidden="true"><use href="#check"/></svg>Update docs</label>
+              <label><input type="checkbox"><svg aria-hidden="true"><use href="#check"/></svg>Review pull request</label>
+            </div>
+            <span class="example-hint">Interactive example · Try checking an item</span>
+          </div>
         </article>
       </div>
     </section>
@@ -196,6 +228,32 @@
     <a href="https://github.com/KashyapTan/Multplx/blob/main/docs/mac-app.md">Mac guide</a>
     <a href="/multplx/multplx-license.txt">MIT License</a>
   </footer>
+  <dialog id="widget-library" aria-labelledby="widget-library-title">
+    <form method="dialog"><button class="dismiss" aria-label="Close widget library" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button></form>
+    <div class="library-content" tabindex="0" role="region" aria-label="Widget list">
+      <h2 id="widget-library-title">17 built-in widgets</h2>
+      <p>Choose your widgets in Settings → Widgets, then arrange them on Home.</p>
+      <ul>
+        <li><svg aria-hidden="true"><use href="/multplx/widgets.svg#tasks"/></svg><div><strong>Tasks</strong><span>Track current and past assignments.</span></div></li>
+        <li><svg aria-hidden="true"><use href="/multplx/widgets.svg#dependencies"/></svg><div><strong>Dependencies</strong><span>See what’s holding up each task.</span></div></li>
+        <li><svg aria-hidden="true"><use href="/multplx/widgets.svg#questions"/></svg><div><strong>Questions</strong><span>Answer several agents at once.</span></div></li>
+        <li><svg aria-hidden="true"><use href="/multplx/widgets.svg#decisionHistory"/></svg><div><strong>Decision History</strong><span>Look up past questions and replies.</span></div></li>
+        <li><svg aria-hidden="true"><use href="/multplx/widgets.svg#reviewGroups"/></svg><div><strong>Review Groups</strong><span>Get one alert when a group finishes.</span></div></li>
+        <li><svg aria-hidden="true"><use href="/multplx/widgets.svg#gitPullRequests"/></svg><div><strong>Git</strong><span>Review pull requests and local changes.</span></div></li>
+        <li><svg aria-hidden="true"><use href="/multplx/widgets.svg#artifacts"/></svg><div><strong>Artifacts</strong><span>Find files your agents produced.</span></div></li>
+        <li><svg aria-hidden="true"><use href="/multplx/widgets.svg#projects"/></svg><div><strong>Projects</strong><span>See checkouts and assigned work.</span></div></li>
+        <li><svg aria-hidden="true"><use href="/multplx/widgets.svg#projectUpdates"/></svg><div><strong>Project Updates</strong><span>Catch up on activity by project.</span></div></li>
+        <li><svg aria-hidden="true"><use href="/multplx/widgets.svg#draftsQueues"/></svg><div><strong>Drafts &amp; Queues</strong><span>Find drafts and queued messages.</span></div></li>
+        <li><svg aria-hidden="true"><use href="/multplx/widgets.svg#resumePoints"/></svg><div><strong>Resume Points</strong><span>Return to your place in a conversation.</span></div></li>
+        <li><svg aria-hidden="true"><use href="/multplx/widgets.svg#usage"/></svg><div><strong>Usage</strong><span>Track tokens and provider limits.</span></div></li>
+        <li><svg aria-hidden="true"><use href="/multplx/widgets.svg#performance"/></svg><div><strong>Performance</strong><span>Monitor CPU and memory use.</span></div></li>
+        <li><svg aria-hidden="true"><use href="/multplx/widgets.svg#stayAwake"/></svg><div><strong>Stay Awake</strong><span>Keep your Mac awake during a long run.</span></div></li>
+        <li><svg aria-hidden="true"><use href="/multplx/widgets.svg#notes"/></svg><div><strong>Notes</strong><span>Jot down private notes on your Mac.</span></div></li>
+        <li><svg aria-hidden="true"><use href="/multplx/widgets.svg#calendar"/></svg><div><strong>Calendar</strong><span>See events from calendars you choose.</span></div></li>
+        <li><svg aria-hidden="true"><use href="/multplx/widgets.svg#screenshotTray"/></svg><div><strong>Copy Tray</strong><span>Keep text and images handy for later.</span></div></li>
+      </ul>
+    </div>
+  </dialog>
   <dialog id="viewer" aria-label="Multplx preview">
     <button class="dismiss" aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button>
     <video controls playsinline preload="none" aria-label="Multplx introduction" hidden></video>

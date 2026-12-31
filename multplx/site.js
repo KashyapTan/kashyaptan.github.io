@@ -179,17 +179,57 @@ viewer.addEventListener("close", () => {
   still.removeAttribute("src");
 });
 
-const copy = one("#copy-command");
-const label = copy.querySelector("span");
-const icon = copy.querySelector("use");
+const library = one("#widget-library");
+one(".browse-widgets").addEventListener("click", () => library.showModal());
+library.addEventListener("click", event => {
+  if (event.target === library) library.close();
+});
+
+const checklist = one(".checklist");
+const steps = all(".checklist input");
+function updateProgress() {
+  const count = steps.filter(step => step.checked).length;
+  checklist.querySelector("output").textContent = count + " of " + steps.length;
+  checklist.querySelector("circle:last-child").setAttribute("stroke-dasharray", count + " " + steps.length);
+}
+checklist.addEventListener("change", updateProgress);
+updateProgress();
+
+function enableCopy(button, getContent, getLabel) {
+  const label = button.querySelector("span");
+  const icon = button.querySelector("use");
+  let timer;
+  function resetCopy() {
+    clearTimeout(timer);
+    label.textContent = getLabel();
+    icon.setAttribute("href", "#copy");
+  }
+  button.addEventListener("click", async () => {
+    const content = getContent();
+    try {
+      await navigator.clipboard.writeText(content.textContent);
+      if (getContent() !== content) return;
+      label.textContent = "Copied";
+      icon.setAttribute("href", "#check");
+    } catch {
+      if (getContent() !== content) return;
+      const range = document.createRange();
+      range.selectNodeContents(content);
+      const selection = getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      label.textContent = "Press ⌘C";
+    }
+    clearTimeout(timer);
+    timer = setTimeout(resetCopy, 2400);
+  });
+  return resetCopy;
+}
+enableCopy(one(".copy-example"), () => one(".example-request p"), () => "Copy prompt");
+
 const tabs = all(".install-bar [role=tab]");
 let panel = one(".terminal [role=tabpanel]:not([hidden])");
-let reset;
-function resetCopy() {
-  clearTimeout(reset);
-  label.textContent = panel.dataset.copy;
-  icon.setAttribute("href", "#copy");
-}
+const resetCopy = enableCopy(one("#copy-command"), () => panel.querySelector("code, .prompt"), () => panel.dataset.copy);
 tabs.forEach((tab, index) => {
   tab.addEventListener("click", () => {
     for (const button of tabs) {
@@ -213,23 +253,4 @@ tabs.forEach((tab, index) => {
     next.focus();
     next.click();
   });
-});
-copy.addEventListener("click", async () => {
-  const content = panel.querySelector("code, .prompt");
-  try {
-    await navigator.clipboard.writeText(content.textContent);
-    if (!panel.contains(content)) return;
-    label.textContent = "Copied";
-    icon.setAttribute("href", "#check");
-  } catch {
-    if (!panel.contains(content)) return;
-    const range = document.createRange();
-    range.selectNodeContents(content);
-    const selection = getSelection();
-    selection.removeAllRanges();
-    selection.addRange(range);
-    label.textContent = "Press ⌘C";
-  }
-  clearTimeout(reset);
-  reset = setTimeout(resetCopy, 2400);
 });
