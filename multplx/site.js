@@ -180,26 +180,56 @@ viewer.addEventListener("close", () => {
 });
 
 const copy = one("#copy-command");
+const label = copy.querySelector("span");
+const icon = copy.querySelector("use");
+const tabs = all(".install-bar [role=tab]");
+let panel = one(".terminal [role=tabpanel]:not([hidden])");
 let reset;
+function resetCopy() {
+  clearTimeout(reset);
+  label.textContent = panel.dataset.copy;
+  icon.setAttribute("href", "#copy");
+}
+tabs.forEach((tab, index) => {
+  tab.addEventListener("click", () => {
+    for (const button of tabs) {
+      button.setAttribute("aria-selected", String(button === tab));
+      button.tabIndex = button === tab ? 0 : -1;
+    }
+    panel.hidden = true;
+    panel = document.getElementById(tab.getAttribute("aria-controls"));
+    panel.hidden = false;
+    resetCopy();
+  });
+  tab.addEventListener("keydown", event => {
+    const targets = {
+      ArrowLeft: (index + tabs.length - 1) % tabs.length,
+      ArrowRight: (index + 1) % tabs.length,
+      Home: 0, End: tabs.length - 1
+    };
+    const next = tabs[targets[event.key]];
+    if (!next) return;
+    event.preventDefault();
+    next.focus();
+    next.click();
+  });
+});
 copy.addEventListener("click", async () => {
-  const command = one(".terminal code");
-  const label = copy.querySelector("span");
-  const icon = copy.querySelector("use");
+  const content = panel.querySelector("code, .prompt");
   try {
-    await navigator.clipboard.writeText(command.textContent);
+    await navigator.clipboard.writeText(content.textContent);
+    if (!panel.contains(content)) return;
     label.textContent = "Copied";
     icon.setAttribute("href", "#check");
   } catch {
+    if (!panel.contains(content)) return;
     const range = document.createRange();
-    range.selectNodeContents(command);
+    range.selectNodeContents(content);
     const selection = getSelection();
     selection.removeAllRanges();
     selection.addRange(range);
-    label.textContent = "Selected — press ⌘C";
+    label.textContent = "Press ⌘C";
   }
   clearTimeout(reset);
-  reset = setTimeout(() => {
-    label.textContent = "Copy command";
-    icon.setAttribute("href", "#copy");
-  }, 2400);
+  reset = setTimeout(resetCopy, 2400);
 });

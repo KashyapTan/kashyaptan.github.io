@@ -17,8 +17,8 @@
   <link rel="icon" href="/multplx/mark.svg" type="image/svg+xml">
   <link rel="preload" href="/multplx/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/multplx/lunar.webp" as="image">
-  <link rel="stylesheet" href="/multplx/site.css">
-  <script defer src="/multplx/site.js"></script>
+  <link rel="stylesheet" href="/multplx/site.css?v=2">
+  <script defer src="/multplx/site.js?v=2"></script>
 </head>
 <body id="top">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -34,6 +34,7 @@
     <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 6 6L21 6"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
     <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 16Q2 16 2 13V5Q2 2 5 2h8q3 0 3 2"/></symbol>
+    <symbol id="terminal" viewBox="0 0 24 24"><path d="m4 5 7 7-7 7m9 0h7"/></symbol>
     <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></symbol>
     <symbol id="graph" viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="m10 8-4 7m8-7 4 7m-10 3h8"/></symbol>
     <symbol id="chat" viewBox="0 0 24 24"><path d="M21 11.5a9 9 0 0 1-9 9 9 9 0 0 1-4-.9L3 21l1.4-5A9 9 0 1 1 21 11.5Z"/></symbol>
@@ -137,7 +138,7 @@
       <div>
         <h2 id="setup-title">Your tools<br>come with you.</h2>
         <ul class="providers" aria-label="Supported providers">
-          <li><img src="/multplx/openai-dark.svg" alt="">Codex</li>
+          <li><img src="/multplx/openai-dark.svg?v=2" alt="">Codex</li>
           <li><img src="/multplx/claude-code.svg" alt="">Claude Code</li>
           <li><img src="/multplx/cursor-dark.svg" alt="">Cursor</li>
         </ul>
@@ -166,10 +167,24 @@
         <h2 id="get-title">Get Multplx for Mac.</h2>
         <p>Apple silicon · macOS 14 or later · <a href="https://brew.sh/">Homebrew</a> and Apple Command Line Tools</p>
         <div class="terminal">
-          <div><span>Terminal</span><button id="copy-command" type="button"><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy command</span></button></div>
-          <code>brew install --appdir="$HOME/Applications" kashyaptan/multplx/multplx kashyaptan/multplx/multplx-app</code>
+          <div class="install-bar">
+            <div role="tablist" aria-label="Install method">
+              <button type="button" role="tab" id="terminal-tab" aria-controls="terminal-panel" aria-selected="true"><svg aria-hidden="true"><use href="#terminal"/></svg>Terminal</button>
+              <button type="button" role="tab" id="agent-tab" aria-controls="agent-panel" aria-selected="false" tabindex="-1"><svg aria-hidden="true"><use href="#graph"/></svg>Agent</button>
+            </div>
+            <button id="copy-command" type="button"><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy command</span></button>
+          </div>
+          <div role="tabpanel" id="terminal-panel" aria-labelledby="terminal-tab" tabindex="0" data-copy="Copy command">
+            <code>brew install <span>--appdir="$HOME/Applications"</span> kashyaptan/multplx/multplx kashyaptan/multplx/multplx-app</code>
+            <p>Run in Terminal, then open <strong>Multplx (Homebrew)</strong> from Applications.</p>
+          </div>
+          <div role="tabpanel" id="agent-panel" aria-labelledby="agent-tab" tabindex="0" data-copy="Copy prompt" hidden>
+            <div class="prompt">Install Multplx on this Mac using the Homebrew guide below. Check prerequisites, install both the app and its Applications launcher, then verify the installation and open Multplx. Walk me through provider sign-in and permissions.
+<a href="https://github.com/KashyapTan/homebrew-multplx">https://github.com/<wbr>KashyapTan/homebrew-multplx</a></div>
+            <p>Paste this prompt into a coding agent that can run commands on your Mac.</p>
+          </div>
         </div>
-        <p class="next">Run this in Terminal, then open <strong>Multplx (Homebrew)</strong> from Applications.<br>Connect a provider and check permissions. New sessions default to full access.</p>
+        <p class="next">Connect a provider and check permissions. New sessions default to full access.</p>
         <a class="guide" href="https://github.com/KashyapTan/Multplx/blob/main/docs/mac-getting-started.md">Read the setup guide <svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </section>

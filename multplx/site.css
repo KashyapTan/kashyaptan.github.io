@@ -40,7 +40,7 @@ header {
   border-bottom: 1px solid #ffffff12;
 }
 header.scrolled, header.open { background: #050505dc; -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px) }
-.nav-wrap, nav, .github, .actions, .button, .selector, .selector button, .providers, .providers li, .guide, .terminal div, .terminal button, footer, h3 {
+.nav-wrap, nav, .github, .actions, .button, .selector, .selector button, .providers, .providers li, .guide, .install-bar, .install-bar [role=tablist], .terminal button, footer, h3 {
   display: flex;
   align-items: center;
 }
@@ -185,10 +185,19 @@ h3 svg { width: 1em; height: 1em }
 #install h2 { margin-bottom: 22px }
 #install p a { text-decoration: underline; text-underline-offset: .2em; text-decoration-color: #666 }
 .terminal { width: min(100%, 645px); margin: 36px auto 24px; background: #111113; border: 1px solid #ffffff27; border-radius: 15px; overflow: hidden; text-align: left; color: #ececef; box-shadow: 0 24px 60px #0006 }
-.terminal div { justify-content: space-between; padding: 0 20px; color: #aaa; border-bottom: 1px solid var(--line); font-size: 14px }
-.terminal button { color: #e5e5e7; height: 47px; gap: 7px }
-.terminal button:hover { color: white }
-.terminal code { display: block; padding: 21px; font: 14px/1.7 ui-monospace, Menlo, monospace; user-select: all; overflow-wrap: anywhere }
+.install-bar { justify-content: space-between; padding-inline: 20px; border-bottom: 1px solid var(--line); font-size: 14px }
+.install-bar [role=tablist] { gap: 22px }
+.terminal button { color: var(--secondary); height: 49px; gap: 7px; font-weight: 500; transition-property: color }
+.terminal button:hover, .terminal [aria-selected=true] { color: white }
+.terminal [aria-selected=true] { box-shadow: 0 2px white }
+.terminal :focus-visible { outline-offset: -2px }
+.terminal [role=tabpanel] { padding: 20px; overflow-wrap: anywhere }
+.terminal code { display: block; font: 14px/1.7 ui-monospace, Menlo, monospace; letter-spacing: normal; user-select: all; text-wrap: balance }
+.terminal code span { display: inline-block; max-width: 100% }
+.prompt { font-size: 15px; line-height: 1.55 }
+.prompt a { display: block; margin-top: 8px; text-wrap: balance; text-decoration: underline; text-decoration-color: #777; text-underline-offset: .2em }
+.terminal p { font-size: 14px; margin-top: 16px }
+.terminal strong { font-weight: 550; color: #ddd }
 #install .next { font-size: 15px }
 .guide { gap: 7px; color: #e3e3e4; width: fit-content; margin: 22px auto 0; font-weight: 540 }
 .guide svg { transition: transform .2s }
@@ -282,10 +291,14 @@ dialog video { width: 100%; aspect-ratio: 16/9 }
   footer { gap: 16px; flex-wrap: wrap; font-size: 13px }
   footer .brand { width: 100%; margin-bottom: 14px }
   .pan.zoomed img { max-width: max(185vw, 760px) }
-  .terminal div { font-size: 13px; padding-inline: 14px }
-  .terminal code { padding: 14px; font-size: 13px }
+  .install-bar { font-size: 13px; padding-inline: 14px }
+  .install-bar [role=tablist] { gap: 16px }
+  .terminal [role=tabpanel] { padding: 14px }
+  .terminal code { font-size: 13px }
 }
 @media(max-width: 420px) {
+  #copy-command { width: 36px; justify-content: center; margin-right: -6px }
+  #copy-command span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
   .film span { display: none }
   .button { padding-inline: 15px }
   .selector button { font-size: 11px; padding-inline: 2px }
